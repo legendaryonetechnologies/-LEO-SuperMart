@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* LEO SuperMart Brand Palette: Fresh Red, Forest Green & Cream */
+  --color-cream: #faf7f2;
+  --color-cream-dark: #f2ece1;
+  --color-cream-card: #ffffff;
+  --color-forest-950: #0c2b1a;
+  --color-forest-900: #144026;
+  --color-forest-800: #165330;
+  --color-forest-700: #1a663b;
+  --color-forest-600: #227c48;
+  --color-forest-500: #2d9658;
+  --color-forest-100: #dcfce7;
+  --color-forest-50: #effdf4;
+
+  --color-fresh-red-700: #a61b26;
+  --color-fresh-red-600: #c82333;
+  --color-fresh-red-500: #dc3545;
+  --color-fresh-red-100: #fee2e2;
+  --color-fresh-red-50: #fef2f2;
+
+  --color-amber-warm: #d97706;
+  --color-border-warm: #e5ddd0;
+  --color-border-warm-strong: #d4c9b8;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #faf7f2;
+    color: #1c1917;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dark body,
+  html.dark body {
+    background-color: #111613;
+    color: #f3f4f6;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom crisp scrollbars for dense POS & stock tables */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc5b5;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2f3e35;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a89d8b;
+}
+
+/* Receipt & document print styling */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 12px !important;
+  }
+}

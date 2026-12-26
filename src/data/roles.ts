@@ -1,0 +1,86 @@
+import { RoleDefinition, RoleId } from '@/types/domain';
+
+export const ROLES: Record<RoleId, RoleDefinition> = {
+  store_owner: {
+    id: 'store_owner',
+    label: 'Store Owner',
+    staffName: 'Aravind Sundaram',
+    description: 'Full access to catalogue, POS, promotions, procurement, cash closeout, reports & settings.',
+    permissions: {
+      products: { read: true, write: true, archive: true },
+      stock: { read: true, write: true, approve: true },
+      pos: { read: true, operate: true, void: true, discount: true },
+      promotions: { read: true, write: true, approve: true },
+      purchases: { read: true, write: true, approve: true, receive: true },
+      returns: { read: true, create: true, approve: true, closeRegister: true },
+      reports: { read: true, export: true },
+      settings: { read: true, write: true, reset: true },
+    },
+  },
+  floor_supervisor: {
+    id: 'floor_supervisor',
+    label: 'Floor Supervisor',
+    staffName: 'Kavitha Natarajan',
+    description: 'Supervises checkout counters, approves returns/discounts, reconciles stock & closes shifts.',
+    permissions: {
+      products: { read: true, write: true, archive: false },
+      stock: { read: true, write: true, approve: true },
+      pos: { read: true, operate: true, void: true, discount: true },
+      promotions: { read: true, write: true, approve: false },
+      purchases: { read: true, write: false, approve: false, receive: true },
+      returns: { read: true, create: true, approve: true, closeRegister: true },
+      reports: { read: true, export: true },
+      settings: { read: true, write: false, reset: false },
+    },
+  },
+  cashier: {
+    id: 'cashier',
+    label: 'Cashier',
+    staffName: 'Prakash Murugan',
+    description: 'Runs POS barcode checkout, holds/resumes carts, initiates returns & closes own register.',
+    permissions: {
+      products: { read: true, write: false, archive: false },
+      stock: { read: true, write: false, approve: false },
+      pos: { read: true, operate: true, void: false, discount: false },
+      promotions: { read: true, write: false, approve: false },
+      purchases: { read: false, write: false, approve: false, receive: false },
+      returns: { read: true, create: true, approve: false, closeRegister: true },
+      reports: { read: false, export: false },
+      settings: { read: false, write: false, reset: false },
+    },
+  },
+  inventory_clerk: {
+    id: 'inventory_clerk',
+    label: 'Inventory Clerk',
+    staffName: 'Meenakshi Krishnan',
+    description: 'Manages shelf replenishment, batch expiry checks, physical counts, spoilage & GRN receiving.',
+    permissions: {
+      products: { read: true, write: true, archive: false },
+      stock: { read: true, write: true, approve: false },
+      pos: { read: false, operate: false, void: false, discount: false },
+      promotions: { read: true, write: false, approve: false },
+      purchases: { read: true, write: false, approve: false, receive: true },
+      returns: { read: true, create: false, approve: false, closeRegister: false },
+      reports: { read: true, export: false },
+      settings: { read: false, write: false, reset: false },
+    },
+  },
+  purchaser: {
+    id: 'purchaser',
+    label: 'Purchaser',
+    staffName: 'Senthil Kumar R',
+    description: 'Creates supplier POs, tracks payables & invoice snapshots, monitors low-stock reorders.',
+    permissions: {
+      products: { read: true, write: true, archive: false },
+      stock: { read: true, write: false, approve: false },
+      pos: { read: false, operate: false, void: false, discount: false },
+      promotions: { read: true, write: false, approve: false },
+      purchases: { read: true, write: true, approve: true, receive: true },
+      returns: { read: false, create: false, approve: false, closeRegister: false },
+      reports: { read: true, export: true },
+      settings: { read: false, write: false, reset: false },
+    },
+  },
+};
+
+export const ROLE_LIST = Object.values(ROLES);
